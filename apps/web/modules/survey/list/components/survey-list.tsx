@@ -145,7 +145,7 @@ export const SurveysList = ({
       {surveys.length > 0 ? (
         <div>
           <div className="flex-col space-y-3" ref={parent}>
-            <div className="mt-6 grid w-full grid-cols-8 place-items-center gap-3 px-6 pr-8 text-sm text-slate-800">
+            <div className="mt-6 grid w-full grid-cols-9 place-items-center gap-3 px-6 pr-4 text-sm text-slate-800">
               <div className="col-span-2 place-self-start">{t("common.name")}</div>
               <div className="col-span-1">{t("common.status")}</div>
               <div className="col-span-1">{t("common.responses")}</div>
@@ -153,6 +153,7 @@ export const SurveysList = ({
               <div className="col-span-1">{t("common.created_at")}</div>
               <div className="col-span-1">{t("common.updated_at")}</div>
               <div className="col-span-1">{t("common.created_by")}</div>
+              <div className="col-span-1"></div>
             </div>
             {surveys.map((survey) => {
               return (
@@ -165,6 +166,12 @@ export const SurveysList = ({
                   deleteSurvey={handleDeleteSurvey}
                   locale={locale}
                   onSurveysCopied={triggerRefresh}
+                  onStatusClick={(status) => {
+                    setSurveyFilters((prev) => ({
+                      ...prev,
+                      status: [status],
+                    }));
+                  }}
                 />
               );
             })}
